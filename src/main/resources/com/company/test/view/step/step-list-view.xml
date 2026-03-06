@@ -3,13 +3,16 @@
       xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
       title="msg://stepListView.title"
       focusComponent="stepsDataGrid">
+
     <data>
         <collection id="stepsDc"
                     class="com.company.test.entity.Step">
             <fetchPlan extends="_base"/>
             <loader id="stepsDl" readOnly="true">
                 <query>
-                    <![CDATA[select e from Step e]]>
+                    <![CDATA[select e from Step e
+                    where (:name is null or :name = ''
+                    or lower(e.name) like concat('%', lower(:name), '%'))]]>
                 </query>
             </loader>
         </collection>
@@ -30,6 +33,11 @@
                        dataLoader="stepsDl">
             <properties include=".*"/>
         </genericFilter>
+        <hbox id="searchBox" spacing="true">
+            <textField id="searchField"
+            placeholder="Search step name"/>
+            <button id="searchBtn" text="Search"/>
+        </hbox>
         <hbox id="buttonsPanel" classNames="buttons-panel">
             <button id="createButton" action="stepsDataGrid.createAction"/>
             <button id="editButton" action="stepsDataGrid.editAction"/>
